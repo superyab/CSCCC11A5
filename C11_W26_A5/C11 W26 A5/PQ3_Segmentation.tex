@@ -1,0 +1,12 @@
+\subsubsection*{Task 3. Segmentation with Clustering (10/\totalpoints  marks)}
+
+Image segmentation stands as a fundamental task in computer vision, crucial for pinpointing objects and delineating boundaries within images. Essentially, image segmentation is the assignment of a label to each pixel in an image, grouping pixels with similar attributes together. This process finds extensive application in everyday scenarios like autonomous vehicles, facial recognition and detection, video surveillance, and satellite image analysis.
+
+A multitude of algorithms can be enlisted to accomplish the segmentation of regions of interest within input data. 
+In this question, we are looking to explore how to use K-Means and GMM clustering algorithms to segment an input image. We will use \texttt{sklearn} to perform clustering. Having this in mind, please answer the questions below.
+
+\begin{enumerate}
+    \item We will use the first section in \texttt{Clustering.py} to explore the argument for the KMeans algorithm. We are looking to segment an input image into 3 segments. Execute the algorithm and display the segmented image. Report the cluster center. If we run the algorithm three times, will we obtain consistent results? (Note: you should compare the center of the cluster). Will we consistently receive the same labels each time we run the model? Discuss your observation.
+    
+    \item We will use the second section in \texttt{Clustering.py} to explore the argument for the GMM algorithm. We are interested in exploring how full covariance shape segments the input image into 3 segments. Show the results of the segmentation. Report the mean and covariance of each component.
+\end{enumerate}

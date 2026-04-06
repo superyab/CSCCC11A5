@@ -1,0 +1,28 @@
+\subsubsection*{Task 2. Dimensionality Reduction and Visualization (10/\totalpoints  marks)}
+
+For this question, we will use the MNIST\footnote{short for Modified National Institute of Standards and Technology} dataset, which has been widely used in machine learning. It comprises images of handwritten digits, centered and resized to 28 × 28 pixels. Each image has been saved as a vector with the dimension of 784 = 28×28, and is associated with a label, namely, digits 0 through 9. MNIST has long been used to help evaluate machine learning techniques and pattern recognition methods as the data are authentic data, yet require minimal preprocessing. A small sample of MNIST images is shown in Figure \ref{fig:mnist_datasetl}. \\
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/mnist.png}
+    \caption{MNIST Dataset}
+    \label{fig:mnist_datasetl}
+\end{figure}
+We will use the previously introduced machine learning library for the Python programming language, \texttt{scikit-learn}, often referred to as \texttt{sklearn}. Please complete the code based on the text provided for each section in the Python file. The blank sections that need completion are indicated by \texttt{XXX}.   
+
+\begin{enumerate}
+    \item As we discussed, each digit in the dataset can be represented as a 784-dimensional vector, but visualizing data in 784 dimensions is not practically feasible. Here, we aim to reduce this to 2 dimensions for visualization purposes. We will utilize the first section of the \texttt{PCA.py} script to accomplish this task. After filling in the necessary sections of the script, you should be able to generate a 2D plot of the data. Upon examining the plot, discuss whether we can identify distinct clusters within the data. Do you expect different runs of applying PCA results in the same output? Why?
+
+    \item In the second section of the \texttt{PCA.py} script, we will plot the cumulative variance explained by adding more principal components. Determine the number of components needed to capture 90\% of the variance in the data.
+
+    \item In this section, we will use the third section of the \texttt{PCA.py} script to reconstruct input images using the first 50, 100, and 500 principal components. Visualize the output and discuss the properties of added components.
+
+    \item As discussed in theoretical question 2, PCA can be employed to address missing data. In this section, we introduce missing data by removing the bottom half of an image shown in Figure \ref{fig:partial_digit}. Using the mathematics derived from 2.b, complete the fourth section of the \texttt{PCA.py} script to reconstruct the input image. Visualize the output and discuss how increasing the number of principal components changes the reconstructed image.
+    \begin{figure}[h]
+    \centering
+        \includegraphics[width=0.4\linewidth]{img/digit_partial_MNIST.png}
+        \caption{Partially observed data.}
+        \label{fig:partial_digit}
+    \end{figure}
+ 
+\end{enumerate}

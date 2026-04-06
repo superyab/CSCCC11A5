@@ -1,0 +1,65 @@
+\subsubsection*{Q2. Mixture of Gaussian and EM Algorithm (10/\totalpoints ~marks)}
+
+Consider a 1-dimensional dataset with $N=3$ data points: 
+$$ \mathcal{D} = \{x_1=0, \quad x_2=2.5, \quad x_3=10\} $$
+
+We initialize a Gaussian Mixture Model (GMM) with $K=2$ components, indexed by $j \in \{1, 2\}$. The initial parameters are:
+\iffalse
+\begin{itemize}
+    \item \textbf{Component 1:}
+    \begin{itemize}
+        \item Mean: $\mu_1 = 0$
+        \item Variance: $\sigma^2_1 = 1$
+        \item Mixing Probability: $m_1 = 0.5$
+    \end{itemize}
+    
+    \item \textbf{Component 2:}
+    \begin{itemize}
+        \item Mean: $\mu_2 = 10$
+        \item Variance: $\sigma^2_2 = 25$
+        \item Mixing Probability: $m_2 = 0.5$
+    \end{itemize}
+\end{itemize}
+\fi
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Parameter} & \textbf{Component 1} & \textbf{Component 2} \\
+\hline
+Mean & $\mu_1 = 0$ & $\mu_2 = 10$ \\
+Variance & $\sigma_1^2 = 1$ & $\sigma_2^2 = 25$ \\
+Mixing Probability & $m_1 = 0.5$ & $m_2 = 0.5$ \\
+\hline
+\end{tabular}
+\caption{Parameters of the mixture distribution components}
+\label{tab:mixture_components}
+\end{table}
+
+\begin{enumerate}[label=(\arabic*)]
+    \item (4 marks) {\bf E-Step:}\\ 
+    Calculate the responsibilities $\gamma_{2,1}$ and $\gamma_{2,2}$ for the second data point $\mathbf{x_2 = 2.5}$.
+    Based on standard Euclidean distance, $x_2$ is closer to $\mu_1$ (distance 2.5) than to $\mu_2$ (distance 7.5). Based on your calculation of $\gamma_{2,j}$, which cluster actually takes majority responsibility, and why?
+
+    \item (6 marks) \textbf{M-Step:} \\
+    To simplify the manual calculation, assume the responsibilities for the other two data points are ``hard'' assignments:
+    \begin{itemize}
+        \item For $x_1=0$: Assume $\gamma_{1,1} = 1$ and $\gamma_{1,2} = 0$.
+        \item For $x_3=10$: Assume $\gamma_{3,1} = 0$ and $\gamma_{3,2} = 1$.
+    \end{itemize}
+    
+    Using these assumptions and your calculated results for $x_2$ from part (1), perform the \textbf{M-Step update for Component 2} ($j=2$). Calculate the following updated parameters:
+    \begin{enumerate}[label=(\alph*)]
+        \item (2 marks) The effective number of points assigned to cluster 2, denoted $N_2$. 
+        Note that the effective number of points assigned to cluster $j$ for a dataset of $N$ points is defined as
+        $$
+            N_j = \sum_{i=1}^{N} \gamma_{i,j} 
+        $$
+        \item (2 marks) The new mean, $\mu_2^{\text{new}}$.
+        \item (2 marks) The new variance, $(\sigma_2^2)^{\text{new}}$.
+    \end{enumerate}
+
+\end{enumerate}
+\begin{solution}
+    %\input{soln/Q2_soln}
+\end{solution}

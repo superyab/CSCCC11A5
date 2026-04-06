@@ -1,0 +1,59 @@
+\subsubsection*{Question 1. Principal Component Analysis (15/\totalpoints ~ marks)}
+Beyond PCA's role in dimensionality reduction and visualization, the PCA algorithm finds extensive utility across various domains, such as image processing. For example, PCA has been employed for image rotation, where it assists in aligning images and correcting for orientation variations. This application is particularly valuable in fields of medical imaging where precise alignment of images is crucial for analysis and visualization purposes.
+
+\begin{enumerate}[label=(\arabic*)]
+    \item Figure \ref{fig:mri} displays a magnetic resonance image (MRI) alongside its corresponding masked version and Y-axis aligned version. In this context, a mask is a binary image that highlights areas of interest with white pixels, while the rest of the image remains black. 
+    %Creating such masks can be accomplished through various methods, including manual annotation and automated segmentation techniques such as intensity thresholds, texture analysis, machine learning algorithms, or a combination thereof. 
+    The masked image isolates regions of interest from the background, enabling us to concentrate specifically on the relevant areas for our analysis. In this question, discuss how to employ PCA with the masked image to determine the rotation angle required to align the MRI image with the Y-axis. 
+    Specifically, 
+    \begin{enumerate} [label=(\alph*)]
+        \item (2 marks) How would you formulate your training data as 
+            $\{{\bvec y}_i\}_{i=1}^{N}$ using the masked image pixels?  What is the dimension of $\bvec{y}_i$?
+        \begin{solution}
+            %\input{soln/Q1_1a_soln}
+        \end{solution}
+        \item (1 mark) What will be your $\bf{W}$? What is the dimension of $\bvec W$? 
+        \begin{solution}
+            %\input{soln/Q1_1b_soln}
+        \end{solution}
+        \item (2 mark) How would you use $\bvec W$ to find the angle to rotate to align the original tilted image with the Y-axis? 
+        \begin{solution}
+            %\input{soln/Q1_1c_soln}
+        \end{solution}
+    \end{enumerate}
+        You will then implement a program to generate the Y-axis aligned image in the programming part.  
+    \begin{figure}[h]
+    \centering
+        \includegraphics[width=0.7\linewidth]{img/MRI3.png}
+        \caption{MRI (left), its corresponding masked version (middle), and the Y-axis aligned version (right).}
+        \label{fig:mri}
+    \end{figure}
+    \item Missing data refers to the absence of values in a dataset that can occur due to various reasons, such as equipment malfunction, human error, or simply because certain information was not collected. In such cases, PCA can help in data completion or filling the missing values.
+
+    To formulate this, let’s assume we have images with $d$ pixels represented as 2D arrays. We flatten the pixels array of each image into a single column vector (e.g., by stacking the columns of the array on top of each other). Let column vectors $\{\bvec{y}_i\}_{i=1}^N$ denote $N$ such images, where $\bvec{y}_i \in \mathbb{R}^d$. 
+    Suppose we use PCA to find a low-dimensional representation of the images, given by ${\bvec x} = {\bvec W}^T {\bvec y}$, where the matrix ${\bvec W} \in \mathbb{R}^{d \times K}$ maps an image vector $\bvec y$ into the $K$-dimensional subspace, the coefficients of which are $\bvec x$. As discussed in the lecture, the columns of $\bvec W$ are the $K$ principal eigenvectors of the covariance matrix of the image data.
+
+    Given a point ${\bvec x} \in \mathbb{R}^K$ in the subspace, we can reconstruct the corresponding image using ${\bvec y} = {\bvec {Wx}}$. PCA learns the mapping by trying to minimize the approximation error between the original data and the reconstructed images. But suppose we are given just a subset of the pixels in an image. Perhaps we only see the right half of the image, or we only see every other row of the image. It turns out that you can still find a subspace representation for this partially observed image, and in doing so, then reconstruct the image to fill in the missing pixels.
+
+    Your job will be to formulate this task, i.e., to formulate the task of filling in the unobserved (masked) part of an image. To begin, let’s model the partial observation with a matrix that projects out the pixels we do not observe. Let 
+    ${\bvec {\tilde y}} = {\bvec {P y}}$, where $\bvec {\tilde{y}}$ only includes the observed pixels of $\bvec y$. Here $\bvec P \in \mathbb{R}^{m \times d}$ is a projection operator to a subspace of $m$ observed pixels. You can think of $\bvec P$ as comprising just $M$ rows of the $d \times d$ identity matrix, so it selects only a subset of dimensions.
+
+{\bf Please answer the following:}
+    \begin{enumerate}[label=(\alph*)]
+        \item (3 marks) Assume that images are vectorized (flattened into columns) in row-major order. Then, when the bottom half of the image is missing, show that 
+        $$
+        \bvec P = \begin{bmatrix} \bvec{I}_m &\mid & \bvec 0 \end{bmatrix},
+        $$
+        where $\bvec{I}_m$ is an identity matrix.
+    
+        \item (7 marks) Given a partially observed image $\bvec {\tilde{y}}$, derive the optimal subspace projection of the image that minimizes the squared reconstruction error, given by
+        $$
+        \|\bvec{P W x - \tilde{y}}\|^2.
+        $$
+    \end{enumerate}
+    You will use the results you derived in this question in the programming part to restore an image with missing data.
+\end{enumerate}
+
+\begin{solution}
+    %\input{soln/Q1_2_soln}
+\end{solution}

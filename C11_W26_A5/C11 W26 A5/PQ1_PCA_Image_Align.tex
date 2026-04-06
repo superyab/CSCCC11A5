@@ -1,0 +1,9 @@
+\subsubsection*{Task 1. Image Alignment using PCA (5/\totalpoints marks)}
+You are provided with a greyscale MRI (\verb|MRI.png|) and its masked version (\verb|MRI_mask.png|). Use the results you have derived in the Theory part Q2.1 to write a program to align the MRI with the Y-axis and save the aligned image to a file. The rotated image should have the same number of pixels as the original MRI. 
+
+You are given a starter code (\verb|PCA_align_img.py|) which has defined a function \verb|align_image| and provided partial implementation on the image data loading part.  
+You will need to complete the function. As long as you do not change the function header definition, you can do any modification to the code.
+
+There are multiple ways to implement the rotation once you know the rotation angle depending on which python library you use. You are allowed to call library calls to rotate an image given the rotation angle. You should not call any existing library (if it exists) that already implements image alignment as a single function call. We need to see how you compute the rotation angle or vectors/matrices that you use to rotate the image.  
+
+To test your implementation, we will use a different image with its binary mask and see whether your program will align the image properly.  

@@ -1,0 +1,45 @@
+\newcommand{\mat}[1]{\ensuremath{\mathbf{#1}}} 
+\newcommand{\bvec}[1]{\ensuremath{\mathbf{#1}}} 
+\newcommand{\boldvec}[1]{\ensuremath{\vec{\bm{#1}}}} % define a “bold‐Greek‐with‐arrow” macro:
+\newcounter{question}
+\setcounter{question}{1}
+\newcommand{\nq}{Q\arabic{question}\stepcounter{question}}
+\newcommand{\answerbox}{Answer: \framebox[1.2in]{\rule{0pt}{0.5in}}}
+\newcommand{\cir}{\textbf{$\bigcirc$}}
+\newcommand{\sqr}{\textbf{$\Box$}}
+%%%%%%%%%%%%%%%%%%% enabling solutions%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newif\ifinstructorsoln
+%\instructorsolntrue
+\ifinstructorsoln
+    \newcommand{\colorsoln}{blue}
+\else
+    \newcommand{\colorsoln}{black}
+\fi
+\ifsolutions
+    \NewEnviron{solution}
+    {
+        \par % Start a new paragraph
+        \unless\ifinstructorsoln
+            \noindent\hrulefill\par % Top horizontal line
+        \fi
+        \noindent 
+        \ifx\BODY\empty
+            \null % Add a null box 
+        \else
+            {\color{\colorsoln} % DO NOT MODIFY THE COLOR SETTING
+            {\bf Soln:}
+            \BODY % Include the body 
+            }
+        \fi
+        \par % vertical spacing
+        \unless\ifinstructorsoln
+            \noindent\hrulefill\par % Bottom horizontal line
+        \fi
+    }
+\else
+    \NewEnviron{solution}{}
+\fi
+
+% customized math operators
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
